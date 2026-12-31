@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FocusPet</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- HEADER -->
+      <header class="header">
+        <div class="brand">
+          <img class="brand-logo" src="../icons/icon-48.png" alt="FocusPet" />
+          <div>
+            <div class="brand-name">FocusPet</div>
+            <div class="brand-sub" id="header-status">Listo para estudiar</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="power-btn is-on" id="hdr-power-btn" title="Encender o apagar FocusPet" aria-label="Encender o apagar FocusPet">
+            <span class="power-dot"></span>
+            <span id="hdr-power-label">Encendida</span>
+          </button>
+          <button class="icon-btn" id="hdr-mute-btn" title="Silencio global" aria-label="Silencio global"></button>
+          <button class="icon-btn" id="hdr-vis-btn" title="Mostrar u ocultar mascota" aria-label="Mostrar u ocultar mascota"></button>
+        </div>
+      </header>
+
+      <div class="off-banner hidden" id="off-banner">
+        <span>FocusPet está apagada. Los overlays están desmontados y la vigilancia de pestañas está detenida.</span>
+      </div>
+
+      <!-- NAV TABS -->
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn is-active" data-tab="session" role="tab">Sesión</button>
+        <button class="tab-btn" data-tab="blocks" role="tab">Bloques</button>
+        <button class="tab-btn" data-tab="tabs" role="tab">Pestañas</button>
+        <button class="tab-btn" data-tab="pet" role="tab">Mascota</button>
+        <button class="tab-btn" data-tab="audio" role="tab">Audio</button>
+      </nav>
+
+      <!-- MAIN PANELS -->
+      <main class="content">
+        <!-- 1. SESIÓN -->
+        <section class="panel is-active" data-panel="session">
+          <div class="alert-card is-danger hidden" id="session-expel-alert">
+            <div class="alert-text">
+              <strong id="session-expel-title">Expulsando pestaña...</strong>
+              <span id="session-expel-sub">Regresa a una pestaña permitida</span>
+            </div>
+            <button class="btn btn-sm btn-amber" id="session-expel-pause">Pausar</button>
+          </div>
+
+          <div class="alert-card is-indigo hidden" id="session-undo-card">
+            <div class="alert-text">
+              <strong id="session-undo-title">Pestaña cerrada</strong>
+              <span id="session-undo-sub">Disponible brevemente</span>
+            </div>
+            <button class="btn btn-sm btn-primary" id="session-undo-btn">Deshacer</button>
+          </div>
+
+          <div class="stage">
+            <div class="stage-pet" id="stage-pet"></div>
+            <div class="stage-info">
+              <div class="pill-row">
+                <span class="pill" id="phase-pill">Listo</span>
+                <span class="pill pill-muted" id="cycle-pill">Ciclo 1/4</span>
+              </div>
+              <div class="timer-display" id="timer-display">25:00</div>
+              <div class="block-label" id="active-block-label">Clásico 25/5</div>
+            </div>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="timer-progress"></div>
+          </div>
+
+          <div class="controls-row">
+            <button class="btn btn-primary btn-grow" id="btn-play-pause">Iniciar</button>
+            <button class="btn btn-secondary" id="btn-skip" title="Saltar fase">Saltar</button>
+            <button class="btn btn-secondary" id="btn-reset" title="Reiniciar bloque">Reiniciar</button>
+          </div>
+
+          <div class="card">
+            <div class="card-row">
+              <div>
+                <div class="card-title">Protección anti-distracciones</div>
+                <div class="card-sub" id="guard-status-text">Sin pestañas bloqueadas aún</div>
+              </div>
+              <button class="btn btn-sm btn-secondary" id="btn-session-pause">Pausar sesión</button>
+            </div>
+            <div class="divider"></div>
+            <div class="card-row">
+              <span class="card-sub" id="temp-pass-label">¿Necesitas consultar algo rápido?</span>
+              <button class="btn btn-sm btn-ghost" id="btn-temp-pass">Pase 5 min</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. BLOQUES -->
+        <section class="panel" data-panel="blocks">
+          <div class="section-head">
+            <h2 class="section-title">Bloques y timers</h2>
+            <button class="btn btn-sm btn-primary" id="btn-new-block">+ Nuevo</button>
+          </div>
+
+          <div class="block-list" id="block-list"></div>
+
+          <form class="card form-card hidden" id="block-form">
+            <div class="form-title" id="block-form-title">Nuevo bloque</div>
+            <input type="hidden" id="block-id" />
+            <label class="field">
+              <span>Nombre</span>
+              <input type="text" id="block-name" maxlength="32" placeholder="Ej. Examen de física" required />
+            </label>
+            <div class="form-grid">
+              <label class="field">
+                <span>Enfoque (min)</span>
+                <input type="number" id="block-focus" min="1" max="180" value="25" required />
+              </label>
+              <label class="field">
+                <span>Descanso (min)</span>
+                <input type="number" id="block-break" min="1" max="60" value="5" required />
+              </label>
+              <label class="field">
+                <span>Ciclos</span>
+                <input type="number" id="block-cycles" min="1" max="12" value="4" required />
+              </label>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-cancel-block">Cancelar</button>
+              <button type="submit" class="btn btn-sm btn-primary">Guardar bloque</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 3. PESTAÑAS -->
+        <section class="panel" data-panel="tabs">
+          <div class="section-head">
+            <h2 class="section-title">Pestañas de estudio</h2>
+            <button class="btn btn-sm btn-ghost" id="btn-refresh-tabs">Actualizar</button>
+          </div>
+
+          <div class="card">
+            <div class="card-row">
+              <div>
+                <div class="card-title">Permitir mismo dominio</div>
+                <div class="card-sub">Permite navegar entre subpáginas permitidas</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-same-domain" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="tabs-toolbar">
+            <button class="btn btn-xs btn-ghost" id="btn-select-all-tabs">Todas</button>
+            <button class="btn btn-xs btn-ghost" id="btn-select-none-tabs">Ninguna</button>
+            <span class="spacer"></span>
+            <span class="badge-count" id="rules-count-badge">0 permitidas</span>
+          </div>
+
+          <div class="tab-checklist" id="tab-checklist"></div>
+
+          <div class="controls-row sticky-bottom">
+            <button class="btn btn-primary btn-grow" id="btn-apply-tabs">Usar pestañas seleccionadas</button>
+            <button class="btn btn-secondary" id="btn-clear-tabs" title="Desactivar filtro">Limpiar</button>
+          </div>
+
+          <div class="info-note">
+            <strong>Páginas restringidas:</strong> Chrome bloquea overlays en <code>chrome://</code>, Nueva pestaña y Chrome Web Store. Allí FocusPet usa notificaciones del sistema como respaldo (sin inyectar DOM). Puedes activar la vista opcional de Nueva pestaña siguiendo el <code>README.md</code>.
+          </div>
+        </section>
+
+        <!-- 4. MASCOTA -->
+        <section class="panel" data-panel="pet">
+          <h2 class="section-title">Elige tu compañero</h2>
+          <div class="pet-grid" id="pet-grid"></div>
+
+          <div class="card">
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>Tamaño en pantalla</span>
+                <strong id="scale-value">100%</strong>
+              </div>
+              <input type="range" id="scale-slider" min="50" max="200" step="5" value="100" />
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>Cuenta regresiva antes de expulsar</span>
+                <strong id="expel-dur-value">5s</strong>
+              </div>
+              <input type="range" id="expel-dur-slider" min="4" max="6" step="0.5" value="5" />
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="card-row">
+              <span>Mostrar HUD junto a la mascota</span>
+              <label class="switch">
+                <input type="checkbox" id="toggle-hud" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="card-row">
+              <span>Minimizar a burbuja compacta</span>
+              <label class="switch">
+                <input type="checkbox" id="toggle-minimized" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="card-row">
+              <span>Ocultar mascota temporalmente</span>
+              <label class="switch">
+                <input type="checkbox" id="toggle-hidden" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <button class="btn btn-sm btn-secondary btn-full" id="btn-reset-pos">Restablecer posición</button>
+          </div>
+
+          <div class="card">
+            <div class="card-title mb-6">Probar animaciones</div>
+            <div class="state-chips" id="state-chips"></div>
+          </div>
+        </section>
+
+        <!-- 5. AUDIO -->
+        <section class="panel" data-panel="audio">
+          <div class="card">
+            <div class="card-row">
+              <div>
+                <div class="card-title">Silencio global</div>
+                <div class="card-sub">Detiene al instante música y efectos</div>
+              </div>
+              <button class="btn btn-sm btn-secondary" id="btn-global-mute">Activo</button>
+            </div>
+            <div class="divider"></div>
+            <div class="card-row">
+              <div>
+                <div class="card-title">Auto-mute inteligente</div>
+                <div class="card-sub" id="auto-mute-status">Atenúa ambiente si otra pestaña suena</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-auto-mute" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-row mb-6">
+              <div>
+                <div class="card-title">Efectos reactivos</div>
+                <div class="card-sub">Tecleo, sorbo, campana y alertas</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-sfx" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="slider-row">
+              <div class="slider-head">
+                <span>Volumen de efectos</span>
+                <strong id="sfx-vol-value">70%</strong>
+              </div>
+              <input type="range" id="sfx-vol-slider" min="0" max="100" step="5" value="70" />
+            </div>
+            <div class="sfx-test-row">
+              <button class="chip-btn" data-sfx="typing">Tecleo</button>
+              <button class="chip-btn" data-sfx="coffee">Café</button>
+              <button class="chip-btn" data-sfx="bell">Campana</button>
+              <button class="chip-btn" data-sfx="angry">Alerta</button>
+              <button class="chip-btn" data-sfx="celebrate">Éxito</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title mb-6">Capas ambientales mezclables</div>
+            <div class="ambient-list" id="ambient-list"></div>
+          </div>
+        </section>
+      </main>
+
+      <div class="toast hidden" id="popup-toast"></div>
+    </div>
+
+    <script src="../shared/constants.js"></script>
+    <script src="../shared/url-rules.js"></script>
+    <script src="../shared/storage.js"></script>
+    <script src="../shared/pet-renderer.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

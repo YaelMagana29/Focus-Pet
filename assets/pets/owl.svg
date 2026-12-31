@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <ellipse cx="80" cy="141" rx="34" ry="7.5" fill="#0f172a" opacity="0.28"/>
+  <!-- Feet -->
+  <path d="M64 134 L59 141 M68 135 L68 142 M72 134 L76 141" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M88 134 L84 141 M92 135 L92 142 M96 134 L101 141" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Wings -->
+  <path d="M47 78 Q30 96 42 122 Q54 114 54 90 Z" fill="#475569" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M113 78 Q130 96 118 122 Q106 114 106 90 Z" fill="#475569" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Ear Tufts -->
+  <path d="M46 47 L41 22 L64 38 Z" fill="#475569" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M114 47 L119 22 L96 38 Z" fill="#475569" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Main Body/Head -->
+  <ellipse cx="80" cy="86" rx="36" ry="49" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
+  <!-- Belly -->
+  <ellipse cx="80" cy="108" rx="23" ry="22" fill="#f1f5f9"/>
+  <path d="M68 100 Q73 105 78 100 M82 100 Q87 105 92 100 M65 110 Q72 115 79 110 M81 110 Q88 115 95 110 M73 120 Q80 125 87 120" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Facial Disc -->
+  <circle cx="64" cy="64" r="17" fill="#f8fafc" stroke="#334155" stroke-width="2.2"/>
+  <circle cx="96" cy="64" r="17" fill="#f8fafc" stroke="#334155" stroke-width="2.2"/>
+  <!-- Glasses Rim -->
+  <circle cx="64" cy="64" r="13" fill="none" stroke="#fbbf24" stroke-width="2.6"/>
+  <circle cx="96" cy="64" r="13" fill="none" stroke="#fbbf24" stroke-width="2.6"/>
+  <line x1="77" y1="64" x2="83" y2="64" stroke="#fbbf24" stroke-width="2.6"/>
+  <!-- Eyes -->
+  <circle cx="64" cy="64" r="7" fill="#0f172a"/>
+  <circle cx="96" cy="64" r="7" fill="#0f172a"/>
+  <circle cx="61.8" cy="61.5" r="2.4" fill="#fff"/>
+  <circle cx="93.8" cy="61.5" r="2.4" fill="#fff"/>
+  <!-- Beak -->
+  <path d="M74 72 L86 72 L80 83 Z" fill="#f59e0b" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/>
+</svg>

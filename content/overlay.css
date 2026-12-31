@@ -1,0 +1,438 @@
+:host {
+  all: initial;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.fp-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483640;
+  pointer-events: none;
+  color: #e2e8f0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+/* ======== FLOATING PET WIDGET ======== */
+.fp-widget {
+  position: fixed;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  user-select: none;
+  touch-action: none;
+  z-index: 2147483642;
+  transition: opacity 0.2s ease;
+}
+
+.fp-widget.fp-hidden {
+  display: none !important;
+}
+
+.fp-widget.fp-dragging .fp-pet-wrap {
+  cursor: grabbing;
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.55));
+}
+
+.fp-pet-wrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  cursor: grab;
+  filter: drop-shadow(0 8px 18px rgba(15, 23, 42, 0.5));
+  transition: width 0.16s ease, height 0.16s ease, transform 0.2s ease;
+}
+
+.fp-pet-wrap:hover .fp-quick-hover {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fp-quick-hover {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  display: flex;
+  gap: 3px;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.fp-mini-dot-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.92);
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  backdrop-filter: blur(8px);
+}
+
+.fp-mini-dot-btn:hover {
+  background: #334155;
+  color: #fff;
+}
+
+/* ======== COMPACT HUD ======== */
+.fp-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 174px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.5);
+  backdrop-filter: blur(12px);
+}
+
+.fp-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fp-phase-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background: rgba(99, 102, 241, 0.22);
+  color: #c7d2fe;
+}
+
+.fp-phase-pill.is-break {
+  background: rgba(45, 212, 191, 0.2);
+  color: #99f6e4;
+}
+
+.fp-phase-pill.is-paused {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fde68a;
+}
+
+.fp-phase-pill.is-angry {
+  background: rgba(239, 68, 68, 0.28);
+  color: #fecaca;
+}
+
+.fp-time-readout {
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: 0.02em;
+}
+
+.fp-cycle-tag {
+  font-size: 10px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.fp-hud-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.fp-hud-btn {
+  flex: 1;
+  height: 26px;
+  min-width: 26px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.fp-hud-btn:hover {
+  background: rgba(51, 65, 85, 0.95);
+  border-color: rgba(148, 163, 184, 0.38);
+  color: #fff;
+}
+
+.fp-hud-btn.is-primary {
+  background: #6366f1;
+  border-color: #818cf8;
+  color: #fff;
+}
+
+.fp-hud-btn.is-primary:hover {
+  background: #4f46e5;
+}
+
+.fp-hud-btn.is-active-warn {
+  background: rgba(245, 158, 11, 0.25);
+  border-color: rgba(245, 158, 11, 0.6);
+  color: #fde68a;
+}
+
+.fp-hud-btn.is-muted {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.38);
+}
+
+.fp-hud-btn svg,
+.fp-mini-dot-btn svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+/* ======== MINIMIZED CHIP ======== */
+.fp-min-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.5);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  color: #f1f5f9;
+  font-weight: 700;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fp-min-chip:hover {
+  border-color: #818cf8;
+}
+
+.fp-min-avatar {
+  width: 26px;
+  height: 26px;
+}
+
+/* ======== ANGRY EXPEL OVERLAY ======== */
+.fp-expel-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 4px rgba(239, 68, 68, 0.72), inset 0 0 90px rgba(239, 68, 68, 0.24);
+  animation: fp-vig-pulse 0.7s ease-in-out infinite;
+  z-index: 2147483641;
+}
+
+@keyframes fp-vig-pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.fp-expel-banner {
+  position: fixed;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(470px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(24, 15, 22, 0.95);
+  border: 1.5px solid rgba(239, 68, 68, 0.65);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6), 0 0 28px rgba(239, 68, 68, 0.28);
+  backdrop-filter: blur(14px);
+  z-index: 2147483645;
+  overflow: hidden;
+}
+
+.fp-expel-pet {
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+}
+
+.fp-expel-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fp-expel-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fp-expel-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #fecaca;
+}
+
+.fp-expel-countdown {
+  font-variant-numeric: tabular-nums;
+  font-size: 18px;
+  font-weight: 900;
+  color: #f87171;
+}
+
+.fp-expel-desc {
+  font-size: 12px;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fp-expel-bar-track {
+  height: 5px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.fp-expel-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ef4444, #f97316);
+  transform-origin: left center;
+}
+
+.fp-expel-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.fp-expel-btn {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.fp-expel-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.fp-expel-btn.is-amber {
+  background: rgba(245, 158, 11, 0.25);
+  border-color: rgba(245, 158, 11, 0.55);
+  color: #fde68a;
+}
+
+/* ======== UNDO TOAST ======== */
+.fp-undo-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 300px;
+  max-width: calc(100vw - 32px);
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.58);
+  backdrop-filter: blur(12px);
+  z-index: 2147483644;
+  overflow: hidden;
+}
+
+.fp-undo-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.fp-undo-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.fp-undo-sub {
+  font-size: 11px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fp-undo-btn {
+  border: none;
+  background: #6366f1;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fp-undo-btn:hover {
+  background: #4f46e5;
+}
+
+.fp-undo-close {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 2px 5px;
+  line-height: 1;
+}
+
+.fp-undo-close:hover {
+  color: #fff;
+}
+
+.fp-undo-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, #818cf8, #2dd4bf);
+  transform-origin: left center;
+}
+
+.fp-hidden {
+  display: none !important;
+}

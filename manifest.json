@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "FocusPet — Compañero de Estudio",
+  "short_name": "FocusPet",
+  "version": "1.0.0",
+  "description": "Compañero de estudio animado flotante con modo estricto anti-distracciones, temporizadores personalizables y capas de audio ambiental local.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "FocusPet — Compañero de estudio",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms",
+    "offscreen",
+    "notifications",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "shared/constants.js",
+        "shared/url-rules.js",
+        "shared/pet-renderer.js",
+        "content/overlay.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "content/overlay.css",
+        "assets/pets/*.svg",
+        "icons/*.png"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <ellipse cx="80" cy="141" rx="38" ry="8" fill="#0f172a" opacity="0.28"/>
+  <!-- Curled Tail -->
+  <path d="M107 115 Q134 110 130 88 Q126 78 118 82 Q115 86 119 94 Q118 103 103 106 Z" fill="#f59e0b" stroke="#78350f" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Body -->
+  <ellipse cx="80" cy="112" rx="31" ry="25" fill="#fbbf24" stroke="#78350f" stroke-width="3"/>
+  <ellipse cx="80" cy="116" rx="19" ry="15" fill="#fef3c7"/>
+  <!-- Collar & Tag -->
+  <path d="M52 94 Q80 105 108 94 L106 102 Q80 112 54 102 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.2"/>
+  <circle cx="80" cy="107" r="5" fill="#fde047" stroke="#854d0e" stroke-width="1.8"/>
+  <!-- Paws -->
+  <ellipse cx="64" cy="133" rx="9" ry="5.5" fill="#fef3c7" stroke="#78350f" stroke-width="2.5"/>
+  <ellipse cx="96" cy="133" rx="9" ry="5.5" fill="#fef3c7" stroke="#78350f" stroke-width="2.5"/>
+  <!-- Ears -->
+  <path d="M48 56 L38 27 L67 44 Z" fill="#f59e0b" stroke="#78350f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M49 51 L43 34 L61 45 Z" fill="#fde68a"/>
+  <path d="M112 56 L122 27 L93 44 Z" fill="#f59e0b" stroke="#78350f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M111 51 L117 34 L99 45 Z" fill="#fde68a"/>
+  <!-- Head -->
+  <ellipse cx="80" cy="68" rx="36" ry="30" fill="#fbbf24" stroke="#78350f" stroke-width="3"/>
+  <!-- Shiba Cream Cheeks -->
+  <path d="M49 74 Q64 70 80 78 Q96 70 111 74 Q108 96 80 96 Q52 96 49 74 Z" fill="#fef3c7"/>
+  <!-- Eyebrow dots -->
+  <ellipse cx="64" cy="54" rx="4" ry="2.6" fill="#fef3c7"/>
+  <ellipse cx="96" cy="54" rx="4" ry="2.6" fill="#fef3c7"/>
+  <!-- Eyes -->
+  <circle cx="64" cy="66" r="6" fill="#1c1917"/>
+  <circle cx="96" cy="66" r="6" fill="#1c1917"/>
+  <circle cx="62" cy="63.8" r="2.2" fill="#fff"/>
+  <circle cx="94" cy="63.8" r="2.2" fill="#fff"/>
+  <!-- Nose, Mouth & Happy Tongue -->
+  <ellipse cx="80" cy="75" rx="5.5" ry="3.8" fill="#1c1917"/>
+  <path d="M77 83 Q80 92 83 83 Z" fill="#fb7185" stroke="#be123c" stroke-width="1.6"/>
+  <path d="M72 81 Q80 86 80 79 Q80 86 88 81" fill="none" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <ellipse cx="80" cy="141" rx="38" ry="8" fill="#0f172a" opacity="0.28"/>
+  <!-- Tail -->
+  <path d="M108 118 Q138 114 134 86 Q131 74 123 78 Q119 80 122 89 Q124 102 104 106 Z" fill="#a78bfa" stroke="#4c1d95" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Body -->
+  <ellipse cx="80" cy="112" rx="32" ry="26" fill="#c4b5fd" stroke="#4c1d95" stroke-width="3"/>
+  <ellipse cx="80" cy="116" rx="19" ry="16" fill="#ede9fe"/>
+  <!-- Scarf -->
+  <path d="M52 94 Q80 105 108 94 L106 103 Q80 113 54 103 Z" fill="#2dd4bf" stroke="#115e59" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M92 101 L100 116 L90 118 L85 103 Z" fill="#14b8a6" stroke="#115e59" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Ears -->
+  <path d="M47 60 L40 26 L66 44 Z" fill="#c4b5fd" stroke="#4c1d95" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M49 52 L45 34 L60 45 Z" fill="#f9a8d4"/>
+  <path d="M113 60 L120 26 L94 44 Z" fill="#c4b5fd" stroke="#4c1d95" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M111 52 L115 34 L100 45 Z" fill="#f9a8d4"/>
+  <!-- Head -->
+  <ellipse cx="80" cy="68" rx="36" ry="30" fill="#c4b5fd" stroke="#4c1d95" stroke-width="3"/>
+  <!-- Stripes -->
+  <path d="M72 40 Q80 46 88 40" fill="none" stroke="#7c3aed" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M75 47 Q80 51 85 47" fill="none" stroke="#7c3aed" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Eyes -->
+  <circle cx="65" cy="68" r="6.5" fill="#1e1b4b"/>
+  <circle cx="95" cy="68" r="6.5" fill="#1e1b4b"/>
+  <circle cx="63" cy="65.5" r="2.3" fill="#fff"/>
+  <circle cx="93" cy="65.5" r="2.3" fill="#fff"/>
+  <!-- Blush -->
+  <ellipse cx="56" cy="77" rx="5.5" ry="3" fill="#f472b6" opacity="0.5"/>
+  <ellipse cx="104" cy="77" rx="5.5" ry="3" fill="#f472b6" opacity="0.5"/>
+  <!-- Nose & Mouth -->
+  <path d="M76 74 L84 74 L80 79 Z" fill="#fb7185"/>
+  <path d="M73 81 Q80 86 80 79 Q80 86 87 81" fill="none" stroke="#4c1d95" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Whiskers -->
+  <path d="M40 72 L53 74 M38 79 L52 79 M120 72 L107 74 M122 79 L108 79" stroke="#4c1d95" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+  <!-- Paws -->
+  <ellipse cx="64" cy="133" rx="9" ry="6" fill="#ede9fe" stroke="#4c1d95" stroke-width="2.5"/>
+  <ellipse cx="96" cy="133" rx="9" ry="6" fill="#ede9fe" stroke="#4c1d95" stroke-width="2.5"/>
+</svg>

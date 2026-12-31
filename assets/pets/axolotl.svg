@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <ellipse cx="80" cy="141" rx="38" ry="8" fill="#0f172a" opacity="0.28"/>
+  <!-- Tail -->
+  <path d="M108 118 Q138 116 142 96 Q128 96 106 104 Z" fill="#f9a8d4" stroke="#be185d" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M108 118 Q138 116 142 96 Q138 122 108 126 Z" fill="#f472b6" opacity="0.6"/>
+  <!-- Body -->
+  <ellipse cx="78" cy="112" rx="31" ry="24" fill="#fbcfe8" stroke="#be185d" stroke-width="3"/>
+  <ellipse cx="78" cy="116" rx="20" ry="15" fill="#fdf2f8"/>
+  <!-- Little Legs -->
+  <ellipse cx="59" cy="132" rx="8.5" ry="5.5" fill="#f9a8d4" stroke="#be185d" stroke-width="2.5"/>
+  <ellipse cx="96" cy="132" rx="8.5" ry="5.5" fill="#f9a8d4" stroke="#be185d" stroke-width="2.5"/>
+  <!-- Gills Left -->
+  <g stroke="#be185d" stroke-width="2.4" stroke-linecap="round">
+    <path d="M44 58 Q25 46 21 53 Q27 64 43 66" fill="#fb7185"/>
+    <path d="M41 69 Q19 67 18 76 Q25 82 42 78" fill="#f43f5e"/>
+    <path d="M46 80 Q27 89 29 97 Q38 96 49 87" fill="#fb7185"/>
+  </g>
+  <!-- Gills Right -->
+  <g stroke="#be185d" stroke-width="2.4" stroke-linecap="round">
+    <path d="M112 58 Q131 46 135 53 Q129 64 113 66" fill="#fb7185"/>
+    <path d="M115 69 Q137 67 138 76 Q131 82 114 78" fill="#f43f5e"/>
+    <path d="M110 80 Q129 89 127 97 Q118 96 107 87" fill="#fb7185"/>
+  </g>
+  <!-- Head -->
+  <ellipse cx="78" cy="70" rx="38" ry="29" fill="#fbcfe8" stroke="#be185d" stroke-width="3"/>
+  <!-- Eyes -->
+  <circle cx="62" cy="68" r="5.8" fill="#1e1b4b"/>
+  <circle cx="94" cy="68" r="5.8" fill="#1e1b4b"/>
+  <circle cx="60.3" cy="66" r="2.1" fill="#fff"/>
+  <circle cx="92.3" cy="66" r="2.1" fill="#fff"/>
+  <!-- Blush -->
+  <ellipse cx="52" cy="76" rx="5.5" ry="3.2" fill="#f43f5e" opacity="0.45"/>
+  <ellipse cx="104" cy="76" rx="5.5" ry="3.2" fill="#f43f5e" opacity="0.45"/>
+  <!-- Wide Happy Smile -->
+  <path d="M67 79 Q78 88 89 79" fill="none" stroke="#9d174d" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

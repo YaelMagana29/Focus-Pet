@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FocusPet — Nueva pestaña</title>
+    <link rel="stylesheet" href="newtab.css" />
+  </head>
+  <body>
+    <main class="nt-shell">
+      <div class="nt-card">
+        <div class="nt-pet" id="nt-pet"></div>
+        <div class="nt-phase" id="nt-phase">FocusPet</div>
+        <div class="nt-timer" id="nt-timer">25:00</div>
+        <div class="nt-sub" id="nt-sub">Listo para estudiar</div>
+
+        <div class="nt-actions">
+          <button class="nt-btn nt-primary" id="nt-play">Iniciar</button>
+          <button class="nt-btn" id="nt-skip">Saltar fase</button>
+          <button class="nt-btn" id="nt-pause-session">Pausar sesión</button>
+        </div>
+
+        <div class="nt-links-wrap hidden" id="nt-links-wrap">
+          <div class="nt-links-title">Pestañas de estudio permitidas</div>
+          <div class="nt-links" id="nt-links"></div>
+        </div>
+      </div>
+    </main>
+
+    <script src="../shared/constants.js"></script>
+    <script src="../shared/url-rules.js"></script>
+    <script src="../shared/pet-renderer.js"></script>
+    <script src="newtab.js"></script>
+  </body>
+</html>
